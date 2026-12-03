@@ -1,0 +1,6 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/inventory_app.db
+.DS_Store

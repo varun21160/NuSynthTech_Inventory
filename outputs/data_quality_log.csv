@@ -1,0 +1,279 @@
+Txn ID,Issue,Action Taken,Details
+T00060,Missing Item Code,Mapped using item name,"Syringe filter 0.45 um, pack of 100 -> CON-005"
+T00062,Missing Item Code,Mapped using item name,Tetrahydrofuran -> SOL-006
+T00066,Missing Item Code,Mapped using item name,Caustic soda -> REA-002
+T00068,Missing Item Code,Mapped using item name,Gloves nitrile medium -> CON-001
+T00069,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00079,Missing Item Code,Mapped using item name,"Weighing boats, pack of 100 -> CON-015"
+T00086,Missing Item Code,Mapped using item name,DMF -> SOL-010
+T00115,Missing Item Code,Mapped using item name,"Filter paper Whatman No.1, pack of 100 -> CON-004"
+T00117,Missing Item Code,Mapped using item name,Potassium carbonate -> REA-001
+T00126,Missing Item Code,Mapped using item name,Sodium sulphate anhydrous -> REA-006
+T00135,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00143,Missing Item Code,Mapped using item name,Methyl alcohol -> SOL-002
+T00146,Missing Item Code,Mapped using item name,n-Hexane -> SOL-008
+T00155,Missing Item Code,Mapped using item name,Weighing boats -> CON-015
+T00156,Missing Item Code,Mapped using item name,MeOH -> SOL-002
+T00161,Missing Item Code,Mapped using item name,Dioxane -> SOL-015
+T00162,Missing Item Code,Mapped using item name,Sodium hydroxide pellets -> REA-002
+T00164,Missing Item Code,Mapped using item name,POCl3 -> REA-009
+T00173,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00178,Missing Item Code,Mapped using item name,ACN -> SOL-009
+T00181,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00202,Missing Item Code,Mapped using item name,THF -> SOL-006
+T00204,Missing Item Code,Mapped using item name,CHCl3 -> SOL-013
+T00208,Missing Item Code,Mapped using item name,Gloves nitrile large -> CON-002
+T00210,Missing Item Code,Mapped using item name,NaOMe -> REA-015
+T00223,Missing Item Code,Mapped using item name,Acetic anhydride -> REA-011
+T00232,Unresolved Item Code,Excluded from 55-item stock calculation,Celite 545
+T00237,Missing Item Code,Mapped using item name,Sulphuric acid 98% -> REA-005
+T00241,Missing Item Code,Mapped using item name,"HPLC vials 2 mL, pack of 100 -> CON-011"
+T00250,Missing Item Code,Mapped using item name,Tissue roll -> CON-014
+T00251,Missing Item Code,Mapped using item name,Hexane -> SOL-008
+T00261,Missing Item Code,Mapped using item name,Sodium sulphate anhydrous -> REA-006
+T00266,Missing Item Code,Mapped using item name,"N,N-Dimethylformamide -> SOL-010"
+T00268,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00271,Missing Item Code,Mapped using item name,Acetonitrile (HPLC) -> SOL-009
+T00272,Missing Item Code,Mapped using item name,EtOAc -> SOL-004
+T00273,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00283,Missing Item Code,Mapped using item name,Ethyl acetate -> SOL-004
+T00285,Missing Item Code,Mapped using item name,2-Propanol -> SOL-012
+T00308,Missing Item Code,Mapped using item name,3-Nitrotoluene -> KSM-004
+T00309,Missing Item Code,Mapped using item name,"Disposable Pasteur pipettes, pack of 500 -> CON-006"
+T00310,Unresolved Item Code,Excluded from 55-item stock calculation,Celite
+T00311,Missing Item Code,Mapped using item name,Hydrazine hydrate 80% -> REA-020
+T00313,Missing Item Code,Mapped using item name,DMSO -> SOL-011
+T00315,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00316,Missing Item Code,Mapped using item name,Ethanol -> SOL-003
+T00318,Missing Item Code,Mapped using item name,Potassium carbonate -> REA-001
+T00319,Missing Item Code,Mapped using item name,Nitrile gloves M -> CON-001
+T00321,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00323,Missing Item Code,Mapped using item name,Sodium bicarbonate -> REA-003
+T00324,Missing Item Code,Mapped using item name,Gloves nitrile large -> CON-002
+T00327,Missing Item Code,Mapped using item name,DCM -> SOL-001
+T00329,Missing Item Code,Mapped using item name,Toluol -> SOL-005
+T00338,Missing Item Code,Mapped using item name,Phosphorus oxychloride -> REA-009
+T00342,Missing Item Code,Mapped using item name,MDC -> SOL-001
+T00343,Missing Item Code,Mapped using item name,Toluol -> SOL-005
+T00348,Missing Item Code,Mapped using item name,Dichloromethane -> SOL-001
+T00360,Missing Item Code,Mapped using item name,Acetonitrile (HPLC) -> SOL-009
+T00367,Missing Item Code,Mapped using item name,"Syringe filter 0.45 um, pack of 100 -> CON-005"
+T00377,Missing Item Code,Mapped using item name,Silica gel 60-120 mesh -> REA-018
+T00388,Missing Item Code,Mapped using item name,Bromine -> KSM-005
+T00394,Missing Item Code,Mapped using item name,Hydrochloric acid 35% -> REA-004
+T00407,Missing Item Code,Mapped using item name,Whatman 1 -> CON-004
+T00423,Missing Item Code,Mapped using item name,Dimethyl sulfoxide -> SOL-011
+T00429,Unresolved Item Code,Excluded from 55-item stock calculation,Molecular sieves 4A
+T00443,Missing Item Code,Mapped using item name,NaOH -> REA-002
+T00448,Missing Item Code,Mapped using item name,Ethyl acetate -> SOL-004
+T00450,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00453,Missing Item Code,Mapped using item name,Et3N -> REA-007
+T00462,Missing Item Code,Mapped using item name,Potassium carbonate -> REA-001
+T00474,Missing Item Code,Mapped using item name,Ethyl acetate -> SOL-004
+T00479,Missing Item Code,Mapped using item name,Dimethyl sulfoxide -> SOL-011
+T00494,Missing Item Code,Mapped using item name,Sulphuric acid 98% -> REA-005
+T00495,Missing Item Code,Mapped using item name,4-Chlorobenzaldehyde -> KSM-002
+T00496,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00516,Missing Item Code,Mapped using item name,Nitrile gloves M -> CON-001
+T00520,Missing Item Code,Mapped using item name,Sodium bicarbonate -> REA-003
+T00526,Unresolved Item Code,Excluded from 55-item stock calculation,Mol sieves 4A
+T00528,Missing Item Code,Mapped using item name,Dichloromethane -> SOL-001
+T00538,Missing Item Code,Mapped using item name,Sodium sulfate -> REA-006
+T00541,Missing Item Code,Mapped using item name,Activated charcoal -> REA-019
+T00542,Missing Item Code,Mapped using item name,4-Chlorobenzaldehyde -> KSM-002
+T00543,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00547,Unresolved Item Code,Excluded from 55-item stock calculation,Celite 545
+T00549,Missing Item Code,Mapped using item name,3-Nitrotoluene -> KSM-004
+T00553,Missing Item Code,Mapped using item name,Dichloromethane -> SOL-001
+T00558,Missing Item Code,Mapped using item name,MgSO4 -> REA-017
+T00575,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00578,Missing Item Code,Mapped using item name,Sodium methoxide -> REA-015
+T00583,Missing Item Code,Mapped using item name,Potassium carbonate -> REA-001
+T00596,Missing Item Code,Mapped using item name,Sodium hydroxide pellets -> REA-002
+T00601,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00602,Missing Item Code,Mapped using item name,Al foil -> CON-012
+T00617,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00627,Missing Item Code,Mapped using item name,Ethyl acetate -> SOL-004
+T00632,Missing Item Code,Mapped using item name,Aluminium foil roll -> CON-012
+T00634,Missing Item Code,Mapped using item name,Isopropyl alcohol -> SOL-012
+T00635,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00640,Missing Item Code,Mapped using item name,Hexanes -> SOL-008
+T00645,Missing Item Code,Mapped using item name,EA -> SOL-004
+T00648,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00650,Missing Item Code,Mapped using item name,CHCl3 -> SOL-013
+T00658,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00663,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00668,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00671,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00673,Missing Item Code,Mapped using item name,Acetonitrile (HPLC) -> SOL-009
+T00683,Missing Item Code,Mapped using item name,Bromine -> KSM-005
+T00685,Missing Item Code,Mapped using item name,Tissue roll -> CON-014
+T00700,Unresolved Item Code,Excluded from 55-item stock calculation,CDCl3 (deuterated chloroform)
+T00702,Missing Item Code,Mapped using item name,Chloroform -> SOL-013
+T00709,Missing Item Code,Mapped using item name,Potassium carbonate -> REA-001
+T00715,Missing Item Code,Mapped using item name,Gloves nitrile medium -> CON-001
+T00716,Missing Item Code,Mapped using item name,Kimwipes -> CON-014
+T00720,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00721,Missing Item Code,Mapped using item name,Sodium borohydride -> REA-008
+T00724,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00729,Missing Item Code,Mapped using item name,Activated charcoal -> REA-019
+T00733,Missing Item Code,Mapped using item name,Na2SO4 -> REA-006
+T00736,Missing Item Code,Mapped using item name,Silica gel 60-120 mesh -> REA-018
+T00742,Missing Item Code,Mapped using item name,Safety goggles -> CON-009
+T00744,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00747,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00751,Missing Item Code,Mapped using item name,NaHCO3 -> REA-003
+T00752,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00763,Missing Item Code,Mapped using item name,Methyl alcohol -> SOL-002
+T00767,Missing Item Code,Mapped using item name,THF -> SOL-006
+T00770,Missing Item Code,Mapped using item name,Triethylamine -> REA-007
+T00772,Missing Item Code,Mapped using item name,"Nitrile gloves (L), box of 100 -> CON-002"
+T00784,Missing Item Code,Mapped using item name,Sodium sulfate -> REA-006
+T00794,Missing Item Code,Mapped using item name,Tissue roll -> CON-014
+T00795,Unresolved Item Code,Excluded from 55-item stock calculation,CDCl3
+T00797,Missing Item Code,Mapped using item name,Ethyl acetate -> SOL-004
+T00798,Missing Item Code,Mapped using item name,Sodium hydroxide pellets -> REA-002
+T00801,Missing Item Code,Mapped using item name,Hydrochloric acid 35% -> REA-004
+T00813,Missing Item Code,Mapped using item name,Nitrile gloves M -> CON-001
+T00814,Missing Item Code,Mapped using item name,"Disposable Pasteur pipettes, pack of 500 -> CON-006"
+T00821,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00824,Missing Item Code,Mapped using item name,Methyl tert-butyl ether -> SOL-014
+T00830,Missing Item Code,Mapped using item name,n-Hexane -> SOL-008
+T00833,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00835,Missing Item Code,Mapped using item name,THF -> SOL-006
+T00836,Missing Item Code,Mapped using item name,Acetone -> SOL-007
+T00840,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00842,Missing Item Code,Mapped using item name,Silica gel 60-120 mesh -> REA-018
+T00844,Missing Item Code,Mapped using item name,Hexane -> SOL-008
+T00845,Missing Item Code,Mapped using item name,Et3N -> REA-007
+T00846,Missing Item Code,Mapped using item name,3-Nitrotoluene -> KSM-004
+T00851,Missing Item Code,Mapped using item name,EA -> SOL-004
+T00862,Missing Item Code,Mapped using item name,"TLC plates silica F254, pack of 20 -> CON-003"
+T00863,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00879,Missing Item Code,Mapped using item name,Acetonitrile (HPLC) -> SOL-009
+T00882,Missing Item Code,Mapped using item name,Nitrile gloves M -> CON-001
+T00886,Missing Item Code,Mapped using item name,MDC -> SOL-001
+T00892,Missing Item Code,Mapped using item name,"Filter paper Whatman No.1, pack of 100 -> CON-004"
+T00895,Missing Item Code,Mapped using item name,MeOH -> SOL-002
+T00896,Missing Item Code,Mapped using item name,Isopropyl alcohol -> SOL-012
+T00900,Missing Item Code,Mapped using item name,"Nitrile gloves (M), box of 100 -> CON-001"
+T00902,Missing Item Code,Mapped using item name,Dichloromethane -> SOL-001
+T00920,Missing Item Code,Mapped using item name,Tissue roll -> CON-014
+T00924,Missing Item Code,Mapped using item name,"Filter paper Whatman No.1, pack of 100 -> CON-004"
+T00926,Missing Item Code,Mapped using item name,"N,N-Dimethylformamide -> SOL-010"
+T00935,Missing Item Code,Mapped using item name,Toluol -> SOL-005
+T00939,Missing Item Code,Mapped using item name,Isopropyl alcohol -> SOL-012
+T00940,Missing Item Code,Mapped using item name,"Syringe filter 0.45 um, pack of 100 -> CON-005"
+T00945,Missing Item Code,Mapped using item name,POCl3 -> REA-009
+T00953,Missing Item Code,Mapped using item name,Isopropyl alcohol -> SOL-012
+T00956,Missing Item Code,Mapped using item name,Foil -> CON-012
+T00965,Missing Item Code,Mapped using item name,Br2 -> KSM-005
+T00986,Missing Item Code,Mapped using item name,Glacial acetic acid -> REA-012
+T00995,Missing Item Code,Mapped using item name,Methanol -> SOL-002
+T00998,Missing Item Code,Mapped using item name,"1,4-Dioxane -> SOL-015"
+T00176,Duplicate GRN,Excluded duplicate transaction,GRN-0003 / PO-26-006
+T00177,Duplicate GRN,Excluded duplicate transaction,GRN-0004 / PO-26-007
+T00619,Duplicate GRN,Excluded duplicate transaction,GRN-0040 / PO-26-038
+T00637,Duplicate GRN,Excluded duplicate transaction,GRN-0045 / PO-26-041
+T00063,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00067,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00075,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00076,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00087,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00092,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00096,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00119,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00125,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00130,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00147,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00161,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00165,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00172,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00184,Unit conversion,Converted to Item Master stock unit,kg -> L
+T00187,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00215,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00223,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00252,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00254,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00261,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00276,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00277,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00278,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00302,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00303,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00311,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00316,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00323,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00332,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00333,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00338,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00351,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00355,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00356,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00358,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00366,Unit conversion,Converted to Item Master stock unit,kg -> L
+T00375,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00376,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00399,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00401,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00402,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00423,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00444,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00463,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00469,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00475,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00507,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00513,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00520,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00537,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00538,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00539,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00541,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00545,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00558,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00561,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00574,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00583,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00598,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00622,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00623,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00630,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00638,Unit conversion,Converted to Item Master stock unit,kg -> L
+T00661,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00664,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00693,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00710,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00721,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00723,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00729,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00733,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00735,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00738,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00751,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00783,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00784,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00792,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00807,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00812,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00818,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00820,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00826,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00831,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00838,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00849,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00861,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00874,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00897,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00904,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00905,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00906,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00913,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00914,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00915,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00916,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00944,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00945,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00964,Unit conversion,Converted to Item Master stock unit,g -> kg
+T00969,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00986,Unit conversion,Converted to Item Master stock unit,mL -> L
+T00991,Unit conversion,Converted to Item Master stock unit,g -> kg

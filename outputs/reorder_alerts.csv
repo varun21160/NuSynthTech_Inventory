@@ -1,0 +1,5 @@
+Item Code,Item Name,Category,Stock Unit,Density (g/mL),Reorder Level,Reorder Qty,Preferred Vendor,Storage Class,Shelf Life (months),"Last Price (Rs per stock unit, ex-GST)",Stock on Hand,Stock Status,As Of Date
+REA-018,Silica gel 60-120 mesh,Reagent,kg,,10,25,V07,General,60,320,-3.0,BELOW REORDER,2026-12-01
+CON-006,"Disposable Pasteur pipettes, pack of 500",Consumable,pack,,2,5,V02,General,120,900,1.0,BELOW REORDER,2026-12-01
+REA-009,Phosphorus oxychloride,Reagent,L,1.645,3,5,V03,Corrosive,24,380,2.6,BELOW REORDER,2026-12-01
+SOL-007,Acetone,Solvent,L,0.784,20,50,V01,Flammable,36,75,16.5,BELOW REORDER,2026-12-01
