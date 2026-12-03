@@ -1,0 +1,56 @@
+Item Code,Item Name,Category,Stock Unit,Density (g/mL),Reorder Level,Reorder Qty,Preferred Vendor,Storage Class,Shelf Life (months),"Last Price (Rs per stock unit, ex-GST)",Stock on Hand,Stock Status,As Of Date
+SOL-001,Dichloromethane,Solvent,L,1.33,20,50,V01,Halogenated,24,112,479.5,OK,2026-12-01
+SOL-002,Methanol,Solvent,L,0.792,25,50,V01,Flammable,36,80,37.5,OK,2026-12-01
+SOL-003,Ethanol (absolute),Solvent,L,0.789,10,25,V07,Flammable,36,210,17.0,OK,2026-12-01
+SOL-004,Ethyl acetate,Solvent,L,0.902,25,50,V01,Flammable,36,102,51.0,OK,2026-12-01
+SOL-005,Toluene,Solvent,L,0.867,20,50,V06,Flammable,36,92,43.0577,OK,2026-12-01
+SOL-006,Tetrahydrofuran,Solvent,L,0.889,10,20,V07,"Flammable, peroxide former",6,320,25.0,OK,2026-12-01
+SOL-007,Acetone,Solvent,L,0.784,20,50,V01,Flammable,36,75,16.5,BELOW REORDER,2026-12-01
+SOL-008,n-Hexane,Solvent,L,0.659,20,50,V06,Flammable,36,88,21.5759,OK,2026-12-01
+SOL-009,Acetonitrile (HPLC),Solvent,L,0.786,8,10,V07,Flammable,24,640,15.0,OK,2026-12-01
+SOL-010,"N,N-Dimethylformamide",Solvent,L,0.944,10,25,V03,Toxic,24,145,13.0,OK,2026-12-01
+SOL-011,Dimethyl sulfoxide,Solvent,L,1.1,5,10,V03,General,24,260,8.0,OK,2026-12-01
+SOL-012,Isopropyl alcohol,Solvent,L,0.786,15,50,V01,Flammable,36,95,22.0,OK,2026-12-01
+SOL-013,Chloroform,Solvent,L,1.49,5,10,V07,Halogenated,24,230,7.5,OK,2026-12-01
+SOL-014,Methyl tert-butyl ether,Solvent,L,0.74,8,20,V06,Flammable,24,160,27.0,OK,2026-12-01
+SOL-015,"1,4-Dioxane",Solvent,L,1.03,4,10,V07,"Flammable, peroxide former",12,410,6.0,OK,2026-12-01
+REA-001,Potassium carbonate,Reagent,kg,,5,25,V03,General,36,180,10.9,OK,2026-12-01
+REA-002,Sodium hydroxide pellets,Reagent,kg,,5,25,V03,Corrosive,36,120,16.0,OK,2026-12-01
+REA-003,Sodium bicarbonate,Reagent,kg,,5,25,V10,General,36,70,19.7,OK,2026-12-01
+REA-004,Hydrochloric acid 35%,Reagent,L,1.18,10,25,V03,Corrosive,24,45,19.0,OK,2026-12-01
+REA-005,Sulphuric acid 98%,Reagent,L,1.84,5,10,V03,Corrosive,36,60,6.9,OK,2026-12-01
+REA-006,Sodium sulphate anhydrous,Reagent,kg,,5,25,V03,General,36,90,16.7,OK,2026-12-01
+REA-007,Triethylamine,Reagent,L,0.726,4,10,V10,Flammable,24,520,5.0,OK,2026-12-01
+REA-008,Sodium borohydride,Reagent,kg,,1,2,V10,Water-reactive,12,4200,2.15,OK,2026-12-01
+REA-009,Phosphorus oxychloride,Reagent,L,1.645,3,5,V03,Corrosive,24,380,2.6,BELOW REORDER,2026-12-01
+REA-010,Thionyl chloride,Reagent,L,1.64,3,5,V03,Corrosive,24,340,5.3,OK,2026-12-01
+REA-011,Acetic anhydride,Reagent,L,1.08,3,10,V10,Corrosive,24,210,12.8,OK,2026-12-01
+REA-012,Glacial acetic acid,Reagent,L,1.05,5,10,V10,Corrosive,36,130,13.1,OK,2026-12-01
+REA-013,Palladium on carbon 10%,Catalyst,g,,50,100,V08,Flammable solid,12,850,65.0,OK,2026-12-01
+REA-014,N-Bromosuccinimide,Reagent,kg,,1,5,V10,Irritant,24,2600,5.55,OK,2026-12-01
+REA-015,Sodium methoxide,Reagent,kg,,2,5,V10,Water-reactive,12,950,4.8,OK,2026-12-01
+REA-016,Ammonium chloride,Reagent,kg,,3,10,V03,General,36,85,9.0,OK,2026-12-01
+REA-017,Magnesium sulphate anhydrous,Reagent,kg,,2,10,V03,General,36,140,10.75,OK,2026-12-01
+REA-018,Silica gel 60-120 mesh,Reagent,kg,,10,25,V07,General,60,320,-3.0,BELOW REORDER,2026-12-01
+REA-019,Activated charcoal,Reagent,kg,,2,5,V10,General,60,260,2.75,OK,2026-12-01
+REA-020,Hydrazine hydrate 80%,Reagent,L,1.03,2,5,V10,Toxic,12,690,4.8,OK,2026-12-01
+KSM-001,"2,3-Dichloropyridine",Starting material,kg,,5,25,V05,General,24,1450,25.5,OK,2026-12-01
+KSM-002,4-Chlorobenzaldehyde,Starting material,kg,,5,25,V05,General,24,980,23.5,OK,2026-12-01
+KSM-003,Diethyl maleate,Starting material,kg,,5,25,V08,General,24,640,29.5,OK,2026-12-01
+KSM-004,3-Nitrotoluene,Starting material,kg,,5,25,V05,Toxic,24,520,18.0,OK,2026-12-01
+KSM-005,Bromine,Starting material,kg,,3,10,V08,"Corrosive, toxic",24,780,11.6,OK,2026-12-01
+CON-001,"Nitrile gloves (M), box of 100",Consumable,box,,10,20,V09,General,60,420,10.0,OK,2026-12-01
+CON-002,"Nitrile gloves (L), box of 100",Consumable,box,,6,10,V09,General,60,420,7.0,OK,2026-12-01
+CON-003,"TLC plates silica F254, pack of 20",Consumable,pack,,4,10,V07,General,60,2400,4.0,OK,2026-12-01
+CON-004,"Filter paper Whatman No.1, pack of 100",Consumable,pack,,4,10,V02,General,120,650,7.0,OK,2026-12-01
+CON-005,"Syringe filter 0.45 um, pack of 100",Consumable,pack,,2,5,V02,General,60,2100,4.0,OK,2026-12-01
+CON-006,"Disposable Pasteur pipettes, pack of 500",Consumable,pack,,2,5,V02,General,120,900,1.0,BELOW REORDER,2026-12-01
+CON-007,Round bottom flask 250 mL,Glassware,nos,,6,12,V04,General,240,380,6.0,OK,2026-12-01
+CON-008,Lab coat,PPE,nos,,4,10,V09,General,240,450,5.0,OK,2026-12-01
+CON-009,Safety goggles,PPE,nos,,5,10,V09,General,240,280,10.0,OK,2026-12-01
+CON-010,"NMR tubes 5 mm, pack of 5",Consumable,pack,,3,10,V07,General,240,1200,12.0,OK,2026-12-01
+CON-011,"HPLC vials 2 mL, pack of 100",Consumable,pack,,3,10,V07,General,240,1600,12.0,OK,2026-12-01
+CON-012,Aluminium foil roll,Consumable,nos,,4,10,V04,General,240,220,10.0,OK,2026-12-01
+CON-013,Parafilm roll,Consumable,nos,,2,4,V02,General,120,2800,4.0,OK,2026-12-01
+CON-014,Tissue roll,Consumable,nos,,10,30,V04,General,240,60,15.0,OK,2026-12-01
+CON-015,"Weighing boats, pack of 100",Consumable,pack,,2,5,V02,General,240,550,3.0,OK,2026-12-01
