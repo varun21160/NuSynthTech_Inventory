@@ -2,5 +2,12 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-data/inventory_app.db
+data/
+outputs/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
 .DS_Store
