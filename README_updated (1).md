@@ -137,7 +137,7 @@ The app can be deployed using [Streamlit Community Cloud](https://share.streamli
 3. Configure any required secrets, then deploy.
 4. Add the generated public application URL here after deployment succeeds.
 
-**Live application:** _Not published / URL to be added after deployment._
+**Live application:** https://nusynthtechinventory-prjwfr4y7cxskdp2y8ctox.streamlit.app/
 
 Do not treat the GitHub repository URL as the live application URL.
 
