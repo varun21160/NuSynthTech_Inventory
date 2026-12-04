@@ -31,11 +31,16 @@ python src/task3.py --llm
 
 ## Workbook Sheets
 
+Default execution writes **6 sheets**:
 - **Structured Requests** — 19 item/event rows from 15 WhatsApp messages with original quantity/unit, stock-unit quantity, project, needed-by date, status, and human-check flags.
 - **Human Review Queue** — 13 flagged items/messages requiring human confirmation (missing project/date/quantity, unlisted `Celite`/`CDCl3`, ambiguous `1 bottle THF` / `10 g ampoules`, duplicate `#8`, cancellation `#2`/`#15`, and any `--llm` disagreements).
 - **Quote Comparison** — 16 normalized quote lines from `Q1`–`Q4` (ex-GST and incl-GST Rs per stock unit, MOQ, freight, lead time, payment terms, and landed cost at reorder qty).
 - **Raw Quote Text** — all four original quote texts retained verbatim.
 - **Prompts** — exact system prompts (used when `--llm` is enabled) and determinism specification.
+- **Assumptions** — explicit assumptions covering AI use, quote parsing, normalization, landed-cost basis, freight treatment, and unpriced terms.
+
+Optional `--llm` execution adds a **7th sheet**:
+- **AI Cross-check** — independent Claude second-reader comparison against the deterministic rule output (`Agree` vs disagreements routed to Human Review Queue).
 
 ## Assumptions & Validation Checks
 
