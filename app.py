@@ -890,47 +890,50 @@ with tab4:
 
     st.divider()
     st.subheader("🧮 Landed Cost & MOQ Check Calculator")
-    quoted_items = sorted(quotes_df["item_code"].unique().tolist())
-    lc1, lc2 = st.columns(2)
-    calc_code = lc1.selectbox(
-        "Item to Compare",
-        quoted_items,
-        format_func=lambda c: f"{c} — {items_dict[c]['item_name']} ({items_dict[c]['stock_unit']})",
-    )
-    calc_qty = lc2.number_input(
-        f"Planned Order Quantity ({items_dict[calc_code]['stock_unit']})",
-        min_value=1.0,
-        value=float(items_dict[calc_code]["reorder_qty"]),
-        step=5.0,
-    )
-    sub_q = quotes_df[quotes_df["item_code"] == calc_code].copy()
-    rows_calc = []
-    for _, q in sub_q.iterrows():
-        eff_qty = max(calc_qty, float(q["moq_stock_units"])) if pd.notna(q["moq_stock_units"]) and q["quote_id"] == "Q2" else calc_qty
-        prod_ex = round(eff_qty * float(q["rate_ex_gst"]), 2)
-        prod_incl = round(prod_ex * (1 + GST_RATE), 2)
-        freight = 0.0
-        freight_note = q["freight_terms"]
-        if q["quote_id"] == "Q1":
-            freight = 0.0 if prod_ex > 25000 else 600.0
-        elif q["quote_id"] == "Q2":
-            freight = 2500.0
-        elif q["quote_id"] == "Q3":
-            freight = 0.0 if prod_incl > 2000 else 250.0
-        else:
-            freight_note = "Ex-works Hyderabad; freight at actuals (excluded)"
-        rows_calc.append({
-            "Quote": q["quote_id"],
-            "Vendor": q["vendor_name"],
-            "Effective Qty": eff_qty,
-            "MOQ Note": "Adjusted to 200 L drum MOQ" if eff_qty > calc_qty else q["moq_rule"],
-            "Product (ex-GST)": prod_ex,
-            "Product (incl-GST 18%)": prod_incl,
-            "Estimated Freight (Rs)": freight,
-            "Estimated Total Landed (Rs)": round(prod_incl + freight, 2),
-            "Freight / Terms": freight_note,
-        })
-    st.dataframe(pd.DataFrame(rows_calc).sort_values("Estimated Total Landed (Rs)"), width="stretch", hide_index=True)
+    quoted_items = sorted(quotes_df["item_code"].dropna().unique().tolist())
+    if not quoted_items:
+        st.info("No normalized vendor quotes are loaded in this environment yet.")
+    else:
+        lc1, lc2 = st.columns(2)
+        calc_code = lc1.selectbox(
+            "Item to Compare",
+            quoted_items,
+            format_func=lambda c: f"{c} — {items_dict[c]['item_name']} ({items_dict[c]['stock_unit']})",
+        )
+        calc_qty = lc2.number_input(
+            f"Planned Order Quantity ({items_dict[calc_code]['stock_unit']})",
+            min_value=1.0,
+            value=float(items_dict[calc_code]["reorder_qty"]),
+            step=5.0,
+        )
+        sub_q = quotes_df[quotes_df["item_code"] == calc_code].copy()
+        rows_calc = []
+        for _, q in sub_q.iterrows():
+            eff_qty = max(calc_qty, float(q["moq_stock_units"])) if pd.notna(q["moq_stock_units"]) and q["quote_id"] == "Q2" else calc_qty
+            prod_ex = round(eff_qty * float(q["rate_ex_gst"]), 2)
+            prod_incl = round(prod_ex * (1 + GST_RATE), 2)
+            freight = 0.0
+            freight_note = q["freight_terms"]
+            if q["quote_id"] == "Q1":
+                freight = 0.0 if prod_ex > 25000 else 600.0
+            elif q["quote_id"] == "Q2":
+                freight = 2500.0
+            elif q["quote_id"] == "Q3":
+                freight = 0.0 if prod_incl > 2000 else 250.0
+            else:
+                freight_note = "Ex-works Hyderabad; freight at actuals (excluded)"
+            rows_calc.append({
+                "Quote": q["quote_id"],
+                "Vendor": q["vendor_name"],
+                "Effective Qty": eff_qty,
+                "MOQ Note": "Adjusted to 200 L drum MOQ" if eff_qty > calc_qty else q["moq_rule"],
+                "Product (ex-GST)": prod_ex,
+                "Product (incl-GST 18%)": prod_incl,
+                "Estimated Freight (Rs)": freight,
+                "Estimated Total Landed (Rs)": round(prod_incl + freight, 2),
+                "Freight / Terms": freight_note,
+            })
+        st.dataframe(pd.DataFrame(rows_calc).sort_values("Estimated Total Landed (Rs)"), width="stretch", hide_index=True)
 
 
 # ===========================================================================
