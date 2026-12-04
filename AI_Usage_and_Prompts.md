@@ -45,9 +45,9 @@ The following are concise summaries of the instructions used to guide the work. 
 
 > Build a usable Streamlit storekeeper workflow around the inventory and procurement logic. Support material request intake, item/stock checks, usable versus expired stock, issue when stock is available, draft PO creation for shortages, approval/review, and goods receipt updates. Keep the interface understandable to a nontechnical storekeeper, preserve validation warnings, and do not silently approve or purchase materials when required data is missing.
 
-## 4. Deterministic implementation note
+## 4. Deterministic vs. optional LLM execution note
 
-Task 3's delivered parser is rule-based and deterministic; it does not call a live LLM at runtime. The prompts document the extraction/normalization specification and the AI-assisted development/review process. The validation report records 15/15 source messages, 19 structured item/event rows, 16 normalized quote lines, and a repeated-run comparison across all five workbook sheets.
+Task 3's default execution (`python src/task3.py`) is **100% rule-based and deterministic**; it does not call a live LLM at runtime. An optional `--llm` flag (`python src/task3.py --llm`) enables a Claude second-reader cross-check at `temperature=0` with disk caching under `outputs/llm_cache/` (keyed by SHA-256 of model, prompt, and message) so re-runs remain identical; any disagreement is surfaced in the Human Review Queue and the LLM never overrides the deterministic rules. The validation report records 15/15 source messages, 19 structured item/event rows, 16 normalized quote lines, and a repeated-run comparison across all five workbook sheets.
 
 ## 5. Chat export note
 

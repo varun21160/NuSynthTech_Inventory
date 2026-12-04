@@ -2,45 +2,43 @@
 
 ## Run
 
-From the project root, install dependencies and run:
+From the project root:
 
 ```bash
 pip install -r requirements.txt
+
+# Default: deterministic rules only (no API key required)
 python src/task3.py
+
+# Optional: also run Claude as a second-reader cross-check (requires ANTHROPIC_API_KEY and anthropic package)
+python src/task3.py --llm
 ```
 
-Input: `data/AI & Data Intern — 24h Build — Data Pack.xlsx`  
-Output: `outputs/Task_3_AI_Requests_and_Quote_Comparison.xlsx`
+- **Input**: `data/AI & Data Intern — 24h Build — Data Pack.xlsx` (plus `outputs/Task_1_Inventory_Analysis.xlsx` if present)
+- **Output**: `outputs/Task_3_AI_Requests_and_Quote_Comparison.xlsx`
 
-## Workbook sheets
+## How It Works
 
-- **Structured Requests** — one row per requested item/event, original message, source quantity/unit, stock-unit quantity, project, needed-by date and review flags.
-- **Human Review Queue** — unresolved/missing details grouped by source message.
-- **Quote Comparison** — all 16 quoted product lines normalized to Rs per Item Master stock unit excluding GST, with tax-inclusive equivalent and commercial terms.
+1. **Deterministic Rule Engine (Default & Authoritative)**:
+   - **Lab Requests**: `inventory_engine.parse_whatsapp_message` reads each of the 15 WhatsApp messages, splits multi-item messages into 19 item/event rows, maps Item Master codes/aliases, converts units (`500 g` -> `0.5 kg`, `500 mL` -> `0.5 L`), resolves relative dates (`tomorrow`, `Monday`, `next Thursday`, explicit dates) against the message date, and flags ambiguities for human review.
+   - **Vendor Quotes**: `parse_quote` parses all 4 raw vendor quotes (`Q1`–`Q4`) using regular expressions, normalizes all 16 product lines to Rs per Item Master stock unit **ex-GST** (dividing GST-inclusive quotes by `1.18`, converting kg-priced liquids via Item Master density, and dividing pack/bag prices by stated pack size), and computes landed cost at the Item Master reorder quantity.
+2. **Optional LLM Second Reader (`--llm`)**:
+   - When `--llm` is passed, `src/task3.py` calls Claude (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`) at `temperature=0` to read each message independently.
+   - Any disagreement between the LLM reading and the deterministic rule output is added to the **Human Review Queue**; **the LLM never overrides the deterministic rule output**.
+3. **Caching & Repeatability**:
+   - Default runs are 100% deterministic Python code.
+   - Optional `--llm` responses are cached on disk under `outputs/llm_cache/` keyed by SHA-256 of `(model, prompt, message)`, so re-runs read from cache and produce identical output.
+
+## Workbook Sheets
+
+- **Structured Requests** — 19 item/event rows from 15 WhatsApp messages with original quantity/unit, stock-unit quantity, project, needed-by date, status, and human-check flags.
+- **Human Review Queue** — 13 flagged items/messages requiring human confirmation (missing project/date/quantity, unlisted `Celite`/`CDCl3`, ambiguous `1 bottle THF` / `10 g ampoules`, duplicate `#8`, cancellation `#2`/`#15`, and any `--llm` disagreements).
+- **Quote Comparison** — 16 normalized quote lines from `Q1`–`Q4` (ex-GST and incl-GST Rs per stock unit, MOQ, freight, lead time, payment terms, and landed cost at reorder qty).
 - **Raw Quote Text** — all four original quote texts retained verbatim.
-- **Prompts** — exact extraction, normalization and reproducibility specifications.
+- **Prompts** — exact system prompts (used when `--llm` is enabled) and determinism specification.
 
-## Determinism
+## Assumptions & Validation Checks
 
-The implementation uses fixed Python rules and mappings, not an external generative AI call. Date parsing, unit conversions, source mappings and quote calculations are explicit. Regression assertions check the known date conversions, source coverage, key quantity conversions, cancellation linkage and quote-line count. Re-running the same script against the same source workbook produces the same cell values and row order.
-
-## Assumptions and limitations
-
-- Planning/as-of date: **1-Dec-2026**.
-- All Lab Requests timestamps are November 2026, as provided in the source sheet.
-- “Tomorrow”, “Monday” and “next Thursday” are resolved relative to the message date. A resolved date before 1-Dec-2026 is flagged as potentially stale/outstanding, not silently discarded.
-- 500 g is converted to 0.5 kg; 500 mL is converted to 0.5 L. Original quantity and unit remain in separate columns.
-- Celite and CDCl3 are not in Item Master. Their item codes/stock units are left unassigned and flagged.
-- “1 bottle THF” has no bottle size; quantity in litres is blank and flagged.
-- “Same as last week” has no prior-week quantities in the provided workbook; quantities remain blank and flagged.
-- Request #15 is a cancellation linked to request #2. Both source messages remain visible for audit; request #2 is marked cancelled by #15.
-- Request #8 may duplicate/reconfirm request #1; it is not automatically merged.
-- Missing project/date/quantity fields are left blank and appear in the Human Review Queue.
-- Q2 rates are per kg while Item Master liquid solvents are stocked in L. Density converts the rate to Rs/L; quoted 200 L drum MOQ is preserved. Density-based price conversion assumes the Item Master density applies to the quoted product grade/temperature.
-- Q3 pack rates are divided by 2.5 L; Q4 bag rates are divided by 25 kg. GST is normalized to ex-GST using 18% where quotes say inclusive.
-- Freight is not allocated because the quotes do not supply a defensible per-item allocation basis. Therefore the comparison is normalized unit price, **not landed cost**. MOQ, freight, delivery and payment terms remain visible.
-- A prompt/specification sheet is supplied, but no external AI model is invoked. The processing is deterministic Python to guarantee repeatability and auditability.
-
-## Validation
-
-The script asserts 15 source messages, all four quotes, 16 normalized quote lines, the 500 g and 500 mL conversions, request #2 cancellation linkage, and the relative-date examples. It prints a PASS status when these checks succeed.
+- Planning/as-of date: **1-Dec-2026**; relative dates earlier than `1-Dec-2026` are flagged for confirmation.
+- Unlisted items (`Celite`, `CDCl3`) and missing/ambiguous quantities (`"same as last week"`, `"1 bottle THF"`) are left blank and flagged rather than guessed.
+- Built-in regression assertions (`EXPECTED_REQUESTS` for all 15 messages -> 19 rows, `check_quotes` for all 16 quote lines) run automatically on every execution and print `Regression checks: PASS`.
