@@ -47,3 +47,9 @@ The role selector is a demo control, not secure authentication. SQLite is for a 
 ## AI tool disclosure
 
 **Antigravity** assisted with Streamlit application development (Level 4). **Claude** assisted with analysis and implementation reasoning for Levels 1, 2, 3, and 5. Task 3's documented prompts are in `Task3_Prompts.md`; the fuller disclosure is in `AI_Usage_and_Prompts.md`.
+
+## Documentation
+
+- [Task1_Data_Quality_Log.md](Task1_Data_Quality_Log.md) — Detailed review of all Task 1 inventory data-quality issues, cleaning actions, expired/negative stock treatment, and open business questions.
+- [Task2_Purchase_Recommendation_Review.md](Task2_Purchase_Recommendation_Review.md) — Review of Task 2 draft purchase orders, open PO follow-ups, vendor MOQ/MOV holds, lead-time assumptions, and item-level order decisions.
+- [README_Task3.md](README_Task3.md) — Documentation of Task 3's deterministic WhatsApp request parser, vendor quote normalization, and optional `--llm` second-reader cross-check.
