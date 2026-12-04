@@ -448,15 +448,51 @@ def parse_whatsapp_message(
     return parsed_items
 
 
-def build_clean_baseline() -> dict[str, pd.DataFrame]:
-    """Load the Excel Data Pack and Level 1-3 outputs into clean baseline DataFrames."""
-    if not DATA_FILE.exists():
-        raise FileNotFoundError(f"Source workbook not found: {DATA_FILE}")
+REQUIRED_SHEETS = {
+    "Item Master",
+    "Vendor Master",
+    "Stock Ledger",
+    "PO Register",
+    "Vendor Quotes",
+    "Lab Requests",
+}
 
-    items = pd.read_excel(DATA_FILE, sheet_name="Item Master")
-    vendors = pd.read_excel(DATA_FILE, sheet_name="Vendor Master")
-    ledger = pd.read_excel(DATA_FILE, sheet_name="Stock Ledger")
-    po_reg = pd.read_excel(DATA_FILE, sheet_name="PO Register")
+
+def validate_workbook(source: Path | Any) -> tuple[bool, str]:
+    """Validate that an Excel workbook contains the required NuSynthTech sheets and columns."""
+    try:
+        xl = pd.ExcelFile(source, engine="openpyxl")
+    except Exception as exc:
+        return False, f"Could not read Excel file: {exc}"
+
+    missing_sheets = sorted(REQUIRED_SHEETS - set(xl.sheet_names))
+    if missing_sheets:
+        return False, f"Missing required sheet(s): {', '.join(missing_sheets)}"
+
+    try:
+        items = pd.read_excel(xl, sheet_name="Item Master")
+        items.columns = items.columns.astype(str).str.strip()
+        required_cols = {"Item Code", "Item Name", "Stock Unit", "Reorder Level", "Reorder Qty", "Preferred Vendor"}
+        missing_cols = sorted(required_cols - set(items.columns))
+        if missing_cols:
+            return False, f"Item Master is missing required column(s): {', '.join(missing_cols)}"
+        if items.empty:
+            return False, "Item Master sheet is empty."
+    except Exception as exc:
+        return False, f"Failed to validate Item Master sheet: {exc}"
+
+    return True, "Valid NuSynthTech Data Pack"
+
+
+def build_clean_baseline(data_file: Path = DATA_FILE) -> dict[str, pd.DataFrame]:
+    """Load the Excel Data Pack and Level 1-3 outputs into clean baseline DataFrames."""
+    if not data_file.exists():
+        raise FileNotFoundError(f"Source workbook not found: {data_file}")
+
+    items = pd.read_excel(data_file, sheet_name="Item Master")
+    vendors = pd.read_excel(data_file, sheet_name="Vendor Master")
+    ledger = pd.read_excel(data_file, sheet_name="Stock Ledger")
+    po_reg = pd.read_excel(data_file, sheet_name="PO Register")
 
     for df in (items, vendors, ledger, po_reg):
         df.columns = df.columns.astype(str).str.strip()

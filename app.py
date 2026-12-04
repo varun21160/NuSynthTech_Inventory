@@ -6,7 +6,9 @@ Run locally:
 from __future__ import annotations
 
 import io
+import tempfile
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -26,13 +28,23 @@ from src.db import (
     get_requests_df,
     get_vendors_df,
     init_db,
+    is_db_initialized,
     issue_material,
     receive_grn,
     record_return_or_adjustment,
     resolve_lab_request,
     update_po_status,
 )
-from src.inventory_engine import AS_OF_DATE, GST_RATE, convert_to_stock_unit, parse_whatsapp_message
+from src.inventory_engine import (
+    AS_OF_DATE,
+    DATA_FILE,
+    GST_RATE,
+    convert_to_stock_unit,
+    parse_whatsapp_message,
+    validate_workbook,
+)
+
+RUNTIME_WORKBOOK_PATH = Path(tempfile.gettempdir()) / "nusynthtech_runtime" / "uploaded_data_pack.xlsx"
 
 st.set_page_config(
     page_title="NuSynthTech Stores & Purchase Desk",
@@ -41,8 +53,40 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Initialize SQLite database from Level 1-3 baseline on first load
-init_db(force_reset=False)
+# First-run initialization: preserve existing DB; only seed when uninitialized
+if not is_db_initialized():
+    seed_source = DATA_FILE if DATA_FILE.exists() else (RUNTIME_WORKBOOK_PATH if RUNTIME_WORKBOOK_PATH.exists() else None)
+    if seed_source is not None:
+        try:
+            init_db(data_file=seed_source, force_reset=False)
+        except Exception as exc:
+            st.error(f"Failed to initialize database from `{seed_source.name}`: {exc}")
+            st.stop()
+    else:
+        st.title("🧪 NuSynthTech Stores & Purchase Desk")
+        st.info(
+            "**First-Run Setup:** The source Data Pack workbook is not stored in this public repository. "
+            "Please upload the original **NuSynthTech Data Pack (.xlsx)** to initialize the local runtime database."
+        )
+        uploaded = st.file_uploader(
+            "Upload NuSynthTech Data Pack (.xlsx)",
+            type=["xlsx"],
+            help="Must contain: Item Master, Vendor Master, Stock Ledger, PO Register, Vendor Quotes, Lab Requests.",
+        )
+        if uploaded is not None:
+            ok, msg = validate_workbook(uploaded)
+            if not ok:
+                st.error(f"Invalid workbook: {msg}")
+            else:
+                try:
+                    RUNTIME_WORKBOOK_PATH.parent.mkdir(parents=True, exist_ok=True)
+                    RUNTIME_WORKBOOK_PATH.write_bytes(uploaded.getvalue())
+                    init_db(data_file=RUNTIME_WORKBOOK_PATH, force_reset=False)
+                    st.success("Workbook validated and database initialized! Loading app...")
+                    st.rerun()
+                except Exception as exc:
+                    st.error(f"Initialization failed: {exc}")
+        st.stop()
 
 # Subtle clean styling for non-technical readability
 st.markdown(
@@ -125,11 +169,19 @@ with st.sidebar:
     )
     with st.expander("🔄 Reset Demo Data"):
         st.warning("Restores all stock, requests, POs, and ledger rows back to the 1-Dec-2026 baseline.")
-        if st.button("Reset to 1-Dec-2026 Baseline", type="secondary", width="stretch"):
-            init_db(force_reset=True)
-            st.session_state.pop("parsed_preview", None)
-            st.success("Database reset to 1-Dec-2026 baseline.")
-            st.rerun()
+        confirm_reset = st.checkbox("I confirm overwriting the current runtime database", key="confirm_db_reset")
+        if st.button("Reset to 1-Dec-2026 Baseline", type="secondary", width="stretch", disabled=not confirm_reset):
+            reset_source = DATA_FILE if DATA_FILE.exists() else (RUNTIME_WORKBOOK_PATH if RUNTIME_WORKBOOK_PATH.exists() else None)
+            if reset_source is None:
+                st.error("No source workbook found. Upload the Data Pack first.")
+            else:
+                try:
+                    init_db(data_file=reset_source, force_reset=True)
+                    st.session_state.pop("parsed_preview", None)
+                    st.success("Database reset to 1-Dec-2026 baseline.")
+                    st.rerun()
+                except Exception as exc:
+                    st.error(f"Reset failed: {exc}")
 
 # Load live data
 stock_df = get_live_stock_df()

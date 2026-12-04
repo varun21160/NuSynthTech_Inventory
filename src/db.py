@@ -11,6 +11,7 @@ import pandas as pd
 
 from src.inventory_engine import (
     AS_OF_DATE,
+    DATA_FILE,
     GST_RATE,
     build_clean_baseline,
     convert_to_stock_unit,
@@ -21,6 +22,7 @@ DB_PATH = BASE_DIR / "data" / "inventory_app.db"
 
 
 def get_conn() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
@@ -210,9 +212,37 @@ def _norm_vendor_lookup(vendors_df: pd.DataFrame) -> dict[str, str]:
     return mapping
 
 
-def init_db(force_reset: bool = False) -> None:
+def is_db_initialized() -> bool:
+    """Return True if SQLite DB exists and has been seeded with Item Master rows."""
+    if not DB_PATH.exists():
+        return False
+    conn = get_conn()
+    try:
+        tbl = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='items'"
+        ).fetchone()
+        if not tbl:
+            return False
+        cnt = conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]
+        return int(cnt) > 0
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
+def init_db(data_file: Path | None = None, force_reset: bool = False) -> None:
     """Initialize SQLite DB from the verified Level 1-3 baseline if empty or reset requested."""
-    need_seed = force_reset or not DB_PATH.exists()
+    if not force_reset and is_db_initialized():
+        return
+
+    source_file = data_file or DATA_FILE
+    if not source_file.exists():
+        raise FileNotFoundError(
+            f"Source workbook not found at {source_file}. Upload the NuSynthTech Data Pack (.xlsx) to initialize."
+        )
+
+    baseline = build_clean_baseline(source_file)
     conn = get_conn()
     try:
         if force_reset:
@@ -230,12 +260,6 @@ def init_db(force_reset: bool = False) -> None:
                 conn.execute(f"DROP TABLE IF EXISTS {tbl};")
             conn.commit()
         _create_schema(conn)
-        if not need_seed:
-            cnt = conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]
-            if cnt > 0:
-                return
-
-        baseline = build_clean_baseline()
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         # 1. Items
